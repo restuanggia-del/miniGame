@@ -1,0 +1,684 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap");
+
+:root {
+  --green-dark: #0d1f0d;
+  --green-mid: #1a3a1a;
+  --green-light: #2e7d32;
+  --green-bright: #4caf50;
+  --green-neon: #69f0ae;
+  --accent: #f9a825;
+  --accent2: #ef5350;
+  --text: #e8f5e9;
+  --text-muted: #81c784;
+  --card-bg: rgba(0, 0, 0, 0.4);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #060e06;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: "Nunito", sans-serif;
+  color: var(--text);
+}
+
+#game-root {
+  width: 640px;
+  max-width: 100vw;
+  background: var(--green-dark);
+  border: 2px solid var(--green-bright);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 0 40px rgba(76, 175, 80, 0.3),
+    0 0 80px rgba(76, 175, 80, 0.1);
+  position: relative;
+}
+
+.screen {
+  display: none;
+}
+.screen.active {
+  display: block;
+}
+
+#screen-menu {
+  min-height: 560px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    #1a4a1a 0%,
+    var(--green-dark) 70%
+  );
+}
+
+.menu-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floating-icon {
+  position: absolute;
+  font-size: 32px;
+  animation: float 5s ease-in-out infinite;
+  opacity: 0.25;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.menu-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 32px 40px;
+  gap: 24px;
+}
+
+.logo-wrap {
+  text-align: center;
+}
+
+.logo-icon {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 16px #69f0ae88);
+  animation: float 4s ease-in-out infinite;
+}
+
+.logo-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 28px;
+  color: var(--green-neon);
+  text-shadow:
+    0 0 20px #69f0ae88,
+    0 0 40px #69f0ae44;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.logo-sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.sdg-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.sdg-pill {
+  background: rgba(76, 175, 80, 0.15);
+  border: 1px solid var(--green-bright);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 12px;
+  color: var(--green-neon);
+  font-weight: 700;
+}
+
+.menu-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  font-family: "Nunito", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.15s;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background: var(--green-bright);
+  color: #fff;
+  border-color: var(--green-neon);
+  box-shadow: 0 4px 20px rgba(76, 175, 80, 0.4);
+}
+.btn-primary:hover {
+  background: var(--green-neon);
+  color: #0d1f0d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(105, 240, 174, 0.5);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--green-light);
+}
+.btn-secondary:hover {
+  background: rgba(76, 175, 80, 0.1);
+  color: var(--text);
+  border-color: var(--green-bright);
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+.menu-footer {
+  font-size: 11px;
+  color: #2e5d2e;
+  margin-top: 8px;
+}
+
+#screen-howto {
+  background: var(--green-dark);
+  padding: 32px 28px;
+  min-height: 560px;
+}
+
+.howto-wrap {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.howto-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 16px;
+  color: var(--green-neon);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.howto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 480px) {
+  .howto-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.howto-card {
+  background: var(--card-bg);
+  border: 1px solid #2e5d2e;
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.howto-num {
+  background: var(--green-bright);
+  color: #fff;
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.howto-card strong {
+  display: block;
+  font-size: 13px;
+  color: var(--green-neon);
+  margin-bottom: 4px;
+}
+.howto-card p {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+kbd {
+  background: #1a3a1a;
+  border: 1px solid #4caf50;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-family: monospace;
+}
+
+.sdg-info {
+  background: var(--card-bg);
+  border: 1px solid #2e5d2e;
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.sdg-info h3 {
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.sdg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sdg-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sdg-num {
+  background: var(--green-light);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  min-width: 52px;
+  text-align: center;
+}
+
+#screen-play {
+  background: #0a1a0a;
+}
+
+#hud {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: #061006;
+  border-bottom: 1px solid #1a3a1a;
+}
+
+.hud-item {
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  color: var(--green-neon);
+}
+.hud-center {
+  text-align: center;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  background: #0a1a0a;
+}
+
+#mobile-controls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px 16px 6px;
+  background: #061006;
+}
+
+.ctrl-btn {
+  background: #1a3a1a;
+  border: 2px solid var(--green-bright);
+  color: var(--green-neon);
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.1s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ctrl-btn:active {
+  background: var(--green-light);
+}
+
+#play-hint {
+  text-align: center;
+  font-size: 10px;
+  color: #2e5d2e;
+  padding: 4px 0 8px;
+  background: #061006;
+}
+
+#screen-battle {
+  background: radial-gradient(ellipse at 50% 0%, #1a0a0a 0%, #0a0a0a 100%);
+  min-height: 560px;
+  padding: 24px 24px 28px;
+}
+
+.battle-arena {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.battle-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.battle-label {
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  color: #ef9a9a;
+  background: rgba(239, 83, 80, 0.15);
+  border: 1px solid #ef5350;
+  padding: 6px 16px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.fighters-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+
+.fighter {
+  text-align: center;
+}
+
+.fighter-sprite {
+  font-size: 64px;
+  line-height: 1;
+  display: block;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+}
+
+.player-side .fighter-sprite {
+  filter: drop-shadow(0 0 16px #69f0ae66);
+}
+
+.enemy-side .fighter-sprite {
+  filter: drop-shadow(0 0 16px #ef535066);
+}
+
+.fighter-name {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.player-side .fighter-name {
+  color: var(--green-neon);
+}
+.enemy-side .fighter-name {
+  color: #ef9a9a;
+}
+
+.hp-bar-wrap {
+  width: 130px;
+  height: 10px;
+  background: #1a1a1a;
+  border-radius: 5px;
+  margin: 0 auto 4px;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+.hp-bar {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.player-hp {
+  background: linear-gradient(90deg, #2e7d32, #69f0ae);
+  width: 100%;
+}
+.enemy-hp {
+  background: linear-gradient(90deg, #b71c1c, #ef5350);
+  width: 100%;
+}
+
+.hp-text {
+  font-size: 11px;
+  color: #888;
+}
+
+.vs-badge {
+  font-family: "Press Start 2P", monospace;
+  font-size: 18px;
+  color: var(--accent);
+  text-shadow: 0 0 12px rgba(249, 168, 37, 0.7);
+  padding-bottom: 30px;
+}
+
+.battle-log {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid #1a3a1a;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  min-height: 60px;
+  font-size: 13px;
+  color: #b2dfdb;
+  text-align: center;
+  margin-bottom: 16px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.battle-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 480px) {
+  .battle-btns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.battle-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: "Nunito", sans-serif;
+}
+.battle-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.battle-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.bb-icon {
+  font-size: 24px;
+}
+.bb-name {
+  font-size: 13px;
+  font-weight: 800;
+}
+.bb-desc {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.atk-btn {
+  background: rgba(239, 83, 80, 0.15);
+  border-color: #ef5350;
+  color: #ef9a9a;
+}
+.atk-btn:not(:disabled):hover {
+  background: rgba(239, 83, 80, 0.25);
+}
+
+.def-btn {
+  background: rgba(33, 150, 243, 0.15);
+  border-color: #1976d2;
+  color: #90caf9;
+}
+.def-btn:not(:disabled):hover {
+  background: rgba(33, 150, 243, 0.25);
+}
+
+.eco-btn {
+  background: rgba(105, 240, 174, 0.15);
+  border-color: var(--green-bright);
+  color: var(--green-neon);
+}
+.eco-btn:not(:disabled):hover {
+  background: rgba(105, 240, 174, 0.25);
+}
+
+.sdg-note {
+  text-align: center;
+  font-size: 11px;
+  color: #546e7a;
+  padding-top: 4px;
+}
+
+#screen-result {
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    #1a3a1a 0%,
+    var(--green-dark) 70%
+  );
+  padding: 32px 24px;
+}
+#screen-result.active {
+  display: flex;
+}
+
+.result-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.result-icon {
+  font-size: 72px;
+  filter: drop-shadow(0 0 24px #69f0ae88);
+  animation: float 3s ease-in-out infinite;
+}
+
+.result-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 16px;
+  color: var(--green-neon);
+  line-height: 1.5;
+}
+
+.result-score {
+  font-family: "Press Start 2P", monospace;
+  font-size: 28px;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(249, 168, 37, 0.6);
+}
+
+.result-stats {
+  background: var(--card-bg);
+  border: 1px solid #2e5d2e;
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  width: 100%;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 5px 0;
+  border-bottom: 1px solid #1a3a1a;
+  color: var(--text-muted);
+}
+.stat-row:last-child {
+  border-bottom: none;
+}
+.stat-row strong {
+  color: var(--green-neon);
+}
+
+.sdg-recap {
+  background: var(--card-bg);
+  border: 1px solid #2e5d2e;
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  width: 100%;
+}
+
+.sdg-recap-title {
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.sdg-recap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.sdg-recap-item {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(76, 175, 80, 0.08);
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.result-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}

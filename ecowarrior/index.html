@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoWarrior — Mini Game UAS</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-root">
+      <div id="screen-menu" class="screen active">
+        <div class="menu-bg">
+          <div class="floating-icon" style="top: 8%; left: 10%">🌿</div>
+          <div
+            class="floating-icon"
+            style="top: 20%; right: 12%; animation-delay: -2s"
+          >
+            🌍
+          </div>
+          <div
+            class="floating-icon"
+            style="top: 70%; left: 6%; animation-delay: -4s"
+          >
+            ♻️
+          </div>
+          <div
+            class="floating-icon"
+            style="top: 75%; right: 8%; animation-delay: -1s"
+          >
+            🌱
+          </div>
+        </div>
+        <div class="menu-content">
+          <div class="logo-wrap">
+            <span class="logo-icon">🌍</span>
+            <h1 class="logo-title">EcoWarrior</h1>
+            <p class="logo-sub">Selamatkan Bumi dari Pencemaran!</p>
+          </div>
+          <div class="sdg-row">
+            <span class="sdg-pill">SDG 3</span>
+            <span class="sdg-pill">SDG 11</span>
+            <span class="sdg-pill">SDG 13</span>
+            <span class="sdg-pill">SDG 15</span>
+          </div>
+          <div class="menu-btns">
+            <button class="btn btn-primary" id="btn-play">
+              <span class="btn-icon">▶</span> Play
+            </button>
+            <button class="btn btn-secondary" id="btn-howto">
+              <span class="btn-icon">📖</span> How to Play
+            </button>
+          </div>
+          <p class="menu-footer">Game UAS — Dibuat dengan HTML + JS</p>
+        </div>
+      </div>
+
+      <div id="screen-howto" class="screen">
+        <div class="howto-wrap">
+          <h2 class="howto-title">📖 How to Play</h2>
+          <div class="howto-grid">
+            <div class="howto-card">
+              <div class="howto-num">1</div>
+              <div>
+                <strong>Gerakkan karakter</strong>
+                <p>
+                  Gunakan tombol <kbd>←</kbd> <kbd>→</kbd> atau tombol di layar
+                  untuk bergerak. Tekan <kbd>↑</kbd> / <kbd>Space</kbd> untuk
+                  loncat ke platform.
+                </p>
+              </div>
+            </div>
+            <div class="howto-card">
+              <div class="howto-num">2</div>
+              <div>
+                <strong>Kumpulkan sampah</strong>
+                <p>
+                  Sentuh semua ikon sampah 🗑️ yang tersebar di map. Setiap
+                  sampah = +10 poin. Kumpulkan semua untuk lanjut ke battle!
+                </p>
+              </div>
+            </div>
+            <div class="howto-card">
+              <div class="howto-num">3</div>
+              <div>
+                <strong>Battle Monster Polusi</strong>
+                <p>
+                  Pilih aksi: <strong>Serang</strong>,
+                  <strong>Bertahan</strong> (+HP), atau
+                  <strong>Eco Attack</strong> (damage besar, SDG power!).
+                </p>
+              </div>
+            </div>
+            <div class="howto-card">
+              <div class="howto-num">4</div>
+              <div>
+                <strong>Menang / Kalah</strong>
+                <p>
+                  Kalahkan monster untuk menyelamatkan bumi 🏆. Jika HP habis →
+                  Game Over 💀. Coba lagi!
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="sdg-info">
+            <h3>🌍 SDG yang Terintegrasi</h3>
+            <div class="sdg-list">
+              <div class="sdg-item">
+                <span class="sdg-num">SDG 3</span
+                ><span>Kesehatan &amp; Kesejahteraan — sistem HP pemain</span>
+              </div>
+              <div class="sdg-item">
+                <span class="sdg-num">SDG 11</span
+                ><span>Kota Berkelanjutan — memungut sampah di lingkungan</span>
+              </div>
+              <div class="sdg-item">
+                <span class="sdg-num">SDG 13</span
+                ><span>Perubahan Iklim — lawan monster polusi / industri</span>
+              </div>
+              <div class="sdg-item">
+                <span class="sdg-num">SDG 15</span
+                ><span
+                  >Ekosistem Daratan — selamatkan alam dari pencemaran</span
+                >
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-secondary" id="btn-back">
+            ← Kembali ke Menu
+          </button>
+        </div>
+      </div>
+
+      <div id="screen-play" class="screen">
+        <div id="hud">
+          <div class="hud-item">❤️ <span id="hud-hp">100</span></div>
+          <div class="hud-item hud-center">
+            🗑️ <span id="hud-trash">0</span> / <span id="hud-total">6</span>
+          </div>
+          <div class="hud-item">⭐ <span id="hud-score">0</span></div>
+        </div>
+        <canvas id="gameCanvas" width="600" height="320"></canvas>
+        <div id="mobile-controls">
+          <button class="ctrl-btn" id="m-left">◀</button>
+          <button class="ctrl-btn" id="m-jump">▲ Loncat</button>
+          <button class="ctrl-btn" id="m-right">▶</button>
+        </div>
+        <div id="play-hint">
+          ← → Arrow / Tombol di bawah &nbsp;|&nbsp; ↑ / Space = Loncat
+        </div>
+      </div>
+
+      <div id="screen-battle" class="screen">
+        <div class="battle-arena">
+          <div class="battle-header">
+            <span class="battle-label">⚠️ Monster Pencemaran Muncul!</span>
+          </div>
+          <div class="fighters-row">
+            <div class="fighter player-side">
+              <div class="fighter-sprite">🧑‍🌾</div>
+              <div class="fighter-name">EcoWarrior</div>
+              <div class="hp-bar-wrap">
+                <div class="hp-bar player-hp" id="p-bar"></div>
+              </div>
+              <div class="hp-text"><span id="p-hp-txt">100</span> / 100 HP</div>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="fighter enemy-side">
+              <div class="fighter-sprite">🏭</div>
+              <div class="fighter-name">Polusi Boss</div>
+              <div class="hp-bar-wrap">
+                <div class="hp-bar enemy-hp" id="e-bar"></div>
+              </div>
+              <div class="hp-text"><span id="e-hp-txt">120</span> / 120 HP</div>
+            </div>
+          </div>
+          <div class="battle-log" id="battle-log">
+            <span id="log-text">Pilih aksimu, EcoWarrior! 🌿</span>
+          </div>
+          <div class="battle-btns" id="battle-btns">
+            <button class="battle-btn atk-btn" id="bt-atk">
+              <span class="bb-icon">⚔️</span>
+              <span class="bb-name">Serang</span>
+              <span class="bb-desc">15–25 dmg</span>
+            </button>
+            <button class="battle-btn def-btn" id="bt-def">
+              <span class="bb-icon">🛡️</span>
+              <span class="bb-name">Bertahan</span>
+              <span class="bb-desc">+15 HP</span>
+            </button>
+            <button class="battle-btn eco-btn" id="bt-eco">
+              <span class="bb-icon">🌿</span>
+              <span class="bb-name">Eco Attack</span>
+              <span class="bb-desc">28–38 dmg</span>
+            </button>
+          </div>
+          <div class="sdg-note">
+            🌡️ SDG 13: Penanganan Perubahan Iklim — Eco Attack menggunakan
+            kekuatan alam!
+          </div>
+        </div>
+      </div>
+
+      <div id="screen-result" class="screen">
+        <div class="result-wrap">
+          <div class="result-icon" id="result-icon">🏆</div>
+          <h2 class="result-title" id="result-title">Kamu Menang!</h2>
+          <div class="result-score" id="result-score">0 poin</div>
+          <div class="result-stats">
+            <div class="stat-row">
+              <span>🗑️ Sampah dikumpulkan</span
+              ><strong id="res-trash">6/6</strong>
+            </div>
+            <div class="stat-row">
+              <span>❤️ HP tersisa</span><strong id="res-hp">0</strong>
+            </div>
+            <div class="stat-row">
+              <span>⭐ Skor gameplay</span><strong id="res-gscore">0</strong>
+            </div>
+          </div>
+          <div class="sdg-recap">
+            <p class="sdg-recap-title">🌍 Kontribusi SDGs :</p>
+            <div class="sdg-recap-grid">
+              <div class="sdg-recap-item">
+                <span class="sdg-num">SDG 11</span> Kota Berkelanjutan
+              </div>
+              <div class="sdg-recap-item">
+                <span class="sdg-num">SDG 15</span> Ekosistem Daratan
+              </div>
+              <div class="sdg-recap-item">
+                <span class="sdg-num">SDG 13</span> Aksi Iklim
+              </div>
+              <div class="sdg-recap-item">
+                <span class="sdg-num">SDG 3</span> Kesehatan
+              </div>
+            </div>
+          </div>
+          <div class="result-btns">
+            <button class="btn btn-primary" id="btn-replay">
+              🔄 Main Lagi
+            </button>
+            <button class="btn btn-secondary" id="btn-to-menu">🏠 Menu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
